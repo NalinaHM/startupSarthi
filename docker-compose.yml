@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: insightiq-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - INSIGHTIQ_DB_PATH=/var/data/insightiq.db
+      - JWT_SECRET_KEY=change-this-in-production-to-a-secure-random-string
+    volumes:
+      - insightiq-db-data:/var/data
+
+volumes:
+  insightiq-db-data:
