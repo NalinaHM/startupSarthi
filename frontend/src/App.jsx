@@ -16,6 +16,7 @@ import {
   RefreshCw,
   Scale,
   Shield,
+  Sparkles,
   Trash2,
   User,
   X,
@@ -31,6 +32,7 @@ import {
 import AskInsightsTab from './components/AskInsightsTab.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import CsvUploadTab from './components/CsvUploadTab.jsx';
+import IdeaValidatorTab from './components/IdeaValidatorTab.jsx';
 import LegalComplianceTab from './components/LegalComplianceTab.jsx';
 import OverviewTab from './components/OverviewTab.jsx';
 import PricingTab from './components/PricingTab.jsx';
@@ -41,9 +43,10 @@ import TransactionsTab from './components/TransactionsTab.jsx';
 import WorkspaceModal from './components/WorkspaceModal.jsx';
 
 const NAV_ITEMS = [
-  { id: 'overview', label: 'Treasury & Cockpit', icon: LayoutDashboard },
+  { id: 'validator', label: 'AI Idea Validator', icon: Sparkles },
   { id: 'schemes', label: 'Mudra & Subsidies', icon: Landmark },
   { id: 'legal', label: 'Legal & Licences', icon: Scale },
+  { id: 'overview', label: 'Treasury & Cockpit', icon: LayoutDashboard },
   { id: 'transactions', label: 'Manual Entry & Ledger', icon: Database },
   { id: 'csv', label: 'CSV Upload', icon: FileSpreadsheet },
   { id: 'reports', label: 'P&L & Monthly Reports', icon: FileText },
@@ -52,7 +55,7 @@ const NAV_ITEMS = [
 ];
 
 export default function App() {
-  const [tab, setTab] = useState('overview');
+  const [tab, setTab] = useState('validator');
   const [selectedMonth, setSelectedMonth] = useState('');
   const [user, setUser] = useState(getStoredUser());
   const [workspaces, setWorkspaces] = useState([]);
@@ -358,7 +361,7 @@ export default function App() {
         <header className="topbar">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <h1>{workspace?.name || 'InsightIQ Workspace'}</h1>
+              <h1>{workspace?.name || 'StartupSarthi Workspace'}</h1>
               {workspace?.currency && (
                 <span className="badge badge-accent" style={{ fontSize: 11, fontWeight: 700 }}>
                   {workspace.currency}
@@ -366,7 +369,7 @@ export default function App() {
               )}
             </div>
             <p>
-              Actionable cash-flow, burn rate, P&L, and runway clarity for early-stage founders
+              AI startup idea validator, Mudra/PMEGP loans, DPR reports, statutory compliance & cash-flow clarity
             </p>
           </div>
           <div className="topbar-actions">
@@ -391,52 +394,62 @@ export default function App() {
           </div>
         )}
 
-        {loading || !dashboard ? (
-          <div className="card" style={{ textAlign: 'center', padding: '40px 20px', color: '#64748b' }}>
-            <div className="brand-mark" style={{ margin: '0 auto 16px', width: 44, height: 44 }}>IQ</div>
-            Loading InsightIQ financial intelligence...
+        {tab === 'validator' && (
+          <div style={{ padding: '4px 0 20px' }}>
+            <IdeaValidatorTab onNavigateTab={setTab} />
           </div>
-        ) : (
-          <>
-            {tab === 'overview' && <OverviewTab dashboard={dashboard} onNavigate={setTab} />}
-            {tab === 'schemes' && (
-              <div style={{ padding: '8px 0' }}>
-                <SchemesMatcherTab standalone />
-              </div>
-            )}
-            {tab === 'legal' && (
-              <div style={{ padding: '8px 0' }}>
-                <LegalComplianceTab />
-              </div>
-            )}
-            {tab === 'transactions' && (
-              <TransactionsTab
-                workspace={workspace}
-                transactionsData={transactionsData}
-                onReload={() => loadAll()}
-                notify={notify}
-              />
-            )}
-            {tab === 'csv' && (
-              <CsvUploadTab
-                workspace={workspace}
-                onImported={() => {
-                  setSelectedMonth('');
-                  return loadAll('');
-                }}
-                notify={notify}
-              />
-            )}
-            {tab === 'reports' && (
-              <ReportsTab
-                dashboard={dashboard}
-                selectedMonth={selectedMonth}
-                onMonthChange={handleMonthChange}
-              />
-            )}
-            {tab === 'ask' && <AskInsightsTab aiInfo={aiInfo} selectedMonth={selectedMonth} />}
-            {tab === 'pricing' && <PricingTab notify={notify} />}
-          </>
+        )}
+
+        {tab === 'schemes' && (
+          <div style={{ padding: '8px 0' }}>
+            <SchemesMatcherTab standalone />
+          </div>
+        )}
+
+        {tab === 'legal' && (
+          <div style={{ padding: '8px 0' }}>
+            <LegalComplianceTab />
+          </div>
+        )}
+
+        {tab !== 'validator' && tab !== 'schemes' && tab !== 'legal' && (
+          loading || !dashboard ? (
+            <div className="card" style={{ textAlign: 'center', padding: '40px 20px', color: '#64748b' }}>
+              <div className="brand-mark" style={{ margin: '0 auto 16px', width: 44, height: 44 }}>SS</div>
+              Loading StartupSarthi Financial Intelligence & Treasury...
+            </div>
+          ) : (
+            <>
+              {tab === 'overview' && <OverviewTab dashboard={dashboard} onNavigate={setTab} />}
+              {tab === 'transactions' && (
+                <TransactionsTab
+                  workspace={workspace}
+                  transactionsData={transactionsData}
+                  onReload={() => loadAll()}
+                  notify={notify}
+                />
+              )}
+              {tab === 'csv' && (
+                <CsvUploadTab
+                  workspace={workspace}
+                  onImported={() => {
+                    setSelectedMonth('');
+                    return loadAll('');
+                  }}
+                  notify={notify}
+                />
+              )}
+              {tab === 'reports' && (
+                <ReportsTab
+                  dashboard={dashboard}
+                  selectedMonth={selectedMonth}
+                  onMonthChange={handleMonthChange}
+                />
+              )}
+              {tab === 'ask' && <AskInsightsTab aiInfo={aiInfo} selectedMonth={selectedMonth} />}
+              {tab === 'pricing' && <PricingTab notify={notify} />}
+            </>
+          )
         )}
       </main>
 
