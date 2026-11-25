@@ -8,11 +8,13 @@ import {
   Database,
   FileSpreadsheet,
   FileText,
+  Landmark,
   LayoutDashboard,
   LogOut,
   Menu,
   Plus,
   RefreshCw,
+  Scale,
   Shield,
   Trash2,
   User,
@@ -29,19 +31,23 @@ import {
 import AskInsightsTab from './components/AskInsightsTab.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import CsvUploadTab from './components/CsvUploadTab.jsx';
+import LegalComplianceTab from './components/LegalComplianceTab.jsx';
 import OverviewTab from './components/OverviewTab.jsx';
 import PricingTab from './components/PricingTab.jsx';
 import PrivacyModal from './components/PrivacyModal.jsx';
 import ReportsTab from './components/ReportsTab.jsx';
+import SchemesMatcherTab from './components/SchemesMatcherTab.jsx';
 import TransactionsTab from './components/TransactionsTab.jsx';
 import WorkspaceModal from './components/WorkspaceModal.jsx';
 
 const NAV_ITEMS = [
-  { id: 'overview', label: 'Overview Dashboard', icon: LayoutDashboard },
+  { id: 'overview', label: 'Treasury & Cockpit', icon: LayoutDashboard },
+  { id: 'schemes', label: 'Mudra & Subsidies', icon: Landmark },
+  { id: 'legal', label: 'Legal & Licences', icon: Scale },
   { id: 'transactions', label: 'Manual Entry & Ledger', icon: Database },
   { id: 'csv', label: 'CSV Upload', icon: FileSpreadsheet },
   { id: 'reports', label: 'P&L & Monthly Reports', icon: FileText },
-  { id: 'ask', label: 'Ask InsightIQ', icon: Bot },
+  { id: 'ask', label: 'AI Financial Advisor', icon: Bot },
   { id: 'pricing', label: 'Subscription & Plans', icon: CreditCard },
 ];
 
@@ -195,8 +201,8 @@ export default function App() {
           <button className="btn-icon" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
-          <div className="brand-mark" style={{ width: 30, height: 30, fontSize: 13 }}>IQ</div>
-          <span style={{ fontWeight: 700, fontSize: 16 }}>InsightIQ</span>
+          <div className="brand-mark" style={{ width: 30, height: 30, fontSize: 13, background: '#4f46e5' }}>SS</div>
+          <span style={{ fontWeight: 800, fontSize: 16 }}>StartupSarthi</span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
           {user ? (
@@ -211,10 +217,10 @@ export default function App() {
       <aside className={`sidebar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
         <div>
           <div className="brand">
-            <div className="brand-mark">IQ</div>
+            <div className="brand-mark" style={{ background: '#4f46e5' }}>SS</div>
             <div>
-              <div className="brand-title">InsightIQ</div>
-              <div className="brand-sub">Startup Financial Intelligence</div>
+              <div className="brand-title">StartupSarthi</div>
+              <div className="brand-sub">AI Startup Validator & Financial Suite</div>
             </div>
           </div>
 
@@ -393,6 +399,16 @@ export default function App() {
         ) : (
           <>
             {tab === 'overview' && <OverviewTab dashboard={dashboard} onNavigate={setTab} />}
+            {tab === 'schemes' && (
+              <div style={{ padding: '8px 0' }}>
+                <SchemesMatcherTab standalone />
+              </div>
+            )}
+            {tab === 'legal' && (
+              <div style={{ padding: '8px 0' }}>
+                <LegalComplianceTab />
+              </div>
+            )}
             {tab === 'transactions' && (
               <TransactionsTab
                 workspace={workspace}
