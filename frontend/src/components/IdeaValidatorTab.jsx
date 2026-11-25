@@ -16,6 +16,7 @@ import { LocationTab, MarketingTab, VcAnalysisTab } from "./VcLocationMarketingT
 import SavedIdeasDrawer from "./SavedIdeasDrawer";
 import FinancialAssistantTab from "./FinancialAssistantTab";
 import LegalComplianceTab from "./LegalComplianceTab";
+import PitchDeckTab from "./PitchDeckTab";
 
 const VERDICT_CONFIG = {
   "STRONG BET": { color: "#00e676", bg: "rgba(0,230,118,0.08)", border: "rgba(0,230,118,0.32)" },
@@ -219,6 +220,7 @@ export default function IdeaValidatorTab({ onNavigateTab, activeStartupContext, 
   );
 
   const RESULT_TABS = [
+    { id: "deck", label: "🎯 10-Slide Pitch Deck", accent: "#ff5e5e" },
     { id: "budget", label: `💸 ${t(lang, "tabBudget")}`, accent: "#00e676" },
     { id: "schemes", label: `🏛️ ${t(lang, "tabSchemes")}`, accent: "#ffb830" },
     { id: "legal", label: `⚖️ ${t(lang, "tabLegal")}`, accent: "#818cf8" },
@@ -755,6 +757,15 @@ export default function IdeaValidatorTab({ onNavigateTab, activeStartupContext, 
               </div>
 
               {/* Tab Content */}
+              {activeTab === "deck" && (
+                <PitchDeckTab
+                  result={result}
+                  targetLocation={targetLocation}
+                  sector={sector}
+                  lang={lang}
+                />
+              )}
+
               {activeTab === "budget" && (
                 <BudgetPlannerTab
                   result={result}
