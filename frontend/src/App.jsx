@@ -32,8 +32,10 @@ import {
 import AskInsightsTab from './components/AskInsightsTab.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import CsvUploadTab from './components/CsvUploadTab.jsx';
+import FounderJourneyStepper from './components/FounderJourneyStepper.jsx';
 import IdeaValidatorTab from './components/IdeaValidatorTab.jsx';
 import LegalComplianceTab from './components/LegalComplianceTab.jsx';
+import LegalVaultTab from './components/LegalVaultTab.jsx';
 import OverviewTab from './components/OverviewTab.jsx';
 import PricingTab from './components/PricingTab.jsx';
 import PrivacyModal from './components/PrivacyModal.jsx';
@@ -43,14 +45,15 @@ import TransactionsTab from './components/TransactionsTab.jsx';
 import WorkspaceModal from './components/WorkspaceModal.jsx';
 
 const NAV_ITEMS = [
-  { id: 'validator', label: 'AI Idea Validator', icon: Sparkles },
-  { id: 'schemes', label: 'Mudra & Subsidies', icon: Landmark },
-  { id: 'legal', label: 'Legal & Licences', icon: Scale },
-  { id: 'overview', label: 'Treasury & Cockpit', icon: LayoutDashboard },
-  { id: 'transactions', label: 'Manual Entry & Ledger', icon: Database },
-  { id: 'csv', label: 'CSV Upload', icon: FileSpreadsheet },
-  { id: 'reports', label: 'P&L & Monthly Reports', icon: FileText },
-  { id: 'ask', label: 'AI Financial Advisor', icon: Bot },
+  { id: 'validator', label: '1. AI Idea Validator', icon: Sparkles },
+  { id: 'schemes', label: '2. Mudra & Subsidies', icon: Landmark },
+  { id: 'legal', label: '3. Legal & Licences', icon: Scale },
+  { id: 'legalVault', label: '4. Legal Document Vault', icon: FileText },
+  { id: 'overview', label: '5. Treasury & Cockpit', icon: LayoutDashboard },
+  { id: 'transactions', label: '6. Manual Entry & Ledger', icon: Database },
+  { id: 'csv', label: '7. Bank CSV Upload', icon: FileSpreadsheet },
+  { id: 'reports', label: '8. P&L & Monthly Reports', icon: BarChart3 },
+  { id: 'ask', label: '9. AI Financial Advisor', icon: Bot },
   { id: 'pricing', label: 'Subscription & Plans', icon: CreditCard },
 ];
 
@@ -65,6 +68,29 @@ export default function App() {
   const [aiInfo, setAiInfo] = useState(null);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState(null);
+
+  // Active Venture Context (Cross-Module Sync)
+  const [activeStartupContext, setActiveStartupContext] = useState(() => {
+    try {
+      const saved = localStorage.getItem('startupsarthi_active_context');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const handleSyncStartupContext = useCallback((newContext) => {
+    setActiveStartupContext(newContext);
+    try {
+      localStorage.setItem('startupsarthi_active_context', JSON.stringify(newContext));
+    } catch {
+      // ignore
+    }
+    setToast({
+      text: `Synchronized "${newContext.businessName || 'Startup'}" across Legal, Subsidies & Treasury!`,
+      type: 'ok',
+    });
+  }, []);
 
   // Modals
   const [authOpen, setAuthOpen] = useState(false);
@@ -361,15 +387,21 @@ export default function App() {
         <header className="topbar">
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <h1>{workspace?.name || 'StartupSarthi Workspace'}</h1>
-              {workspace?.currency && (
-                <span className="badge badge-accent" style={{ fontSize: 11, fontWeight: 700 }}>
-                  {workspace.currency}
+              <h1>
+                {activeStartupContext?.businessName
+                  ? activeStartupContext.businessName
+                  : (workspace?.name || 'StartupSarthi Launchpad')}
+              </h1>
+              {activeStartupContext?.result && (
+                <span className="badge badge-accent" style={{ fontSize: 11, fontWeight: 700, background: 'rgba(0,230,118,0.15)', color: '#00e676', border: '1px solid rgba(0,230,118,0.3)' }}>
+                  ★ {activeStartupContext.result.verdict}
                 </span>
               )}
             </div>
             <p>
-              AI startup idea validator, Mudra/PMEGP loans, DPR reports, statutory compliance & cash-flow clarity
+              {activeStartupContext?.sector
+                ? `${activeStartupContext.sector} · ${activeStartupContext.targetLocation || 'Karnataka, India'} · Integrated Founder Co-Pilot`
+                : 'AI Startup Validator, Mudra & Subsidies, Karnataka Statutory Licences, Legal Vault & Treasury Cockpit'}
             </p>
           </div>
           <div className="topbar-actions">
@@ -381,6 +413,13 @@ export default function App() {
             </button>
           </div>
         </header>
+
+        {/* 7-Stage Interactive Founder Journey Stepper */}
+        <FounderJourneyStepper
+          activeTab={tab}
+          onSelectTab={setTab}
+          activeStartupContext={activeStartupContext}
+        />
 
         {toast && (
           <div className={`toast ${toast.type === 'err' ? 'toast-err' : 'toast-ok'}`}>
@@ -396,23 +435,41 @@ export default function App() {
 
         {tab === 'validator' && (
           <div style={{ padding: '4px 0 20px' }}>
-            <IdeaValidatorTab onNavigateTab={setTab} />
+            <IdeaValidatorTab
+              onNavigateTab={setTab}
+              activeStartupContext={activeStartupContext}
+              onSyncStartupContext={handleSyncStartupContext}
+            />
           </div>
         )}
 
         {tab === 'schemes' && (
           <div style={{ padding: '8px 0' }}>
-            <SchemesMatcherTab standalone />
+            <SchemesMatcherTab
+              standalone
+              activeStartupContext={activeStartupContext}
+            />
           </div>
         )}
 
         {tab === 'legal' && (
           <div style={{ padding: '8px 0' }}>
-            <LegalComplianceTab />
+            <LegalComplianceTab
+              activeStartupContext={activeStartupContext}
+            />
           </div>
         )}
 
-        {tab !== 'validator' && tab !== 'schemes' && tab !== 'legal' && (
+        {tab === 'legalVault' && (
+          <div style={{ padding: '8px 0' }}>
+            <LegalVaultTab
+              activeStartupContext={activeStartupContext}
+              onNavigateTab={setTab}
+            />
+          </div>
+        )}
+
+        {tab !== 'validator' && tab !== 'schemes' && tab !== 'legal' && tab !== 'legalVault' && (
           loading || !dashboard ? (
             <div className="card" style={{ textAlign: 'center', padding: '40px 20px', color: '#64748b' }}>
               <div className="brand-mark" style={{ margin: '0 auto 16px', width: 44, height: 44 }}>SS</div>
@@ -420,7 +477,13 @@ export default function App() {
             </div>
           ) : (
             <>
-              {tab === 'overview' && <OverviewTab dashboard={dashboard} onNavigate={setTab} />}
+              {tab === 'overview' && (
+                <OverviewTab
+                  dashboard={dashboard}
+                  onNavigate={setTab}
+                  activeStartupContext={activeStartupContext}
+                />
+              )}
               {tab === 'transactions' && (
                 <TransactionsTab
                   workspace={workspace}

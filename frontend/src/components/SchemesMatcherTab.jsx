@@ -15,10 +15,17 @@ export default function SchemesMatcherTab({
   onToggleDoc,
   lang = "en",
   standalone = false,
+  activeStartupContext = null,
 }) {
+  const activeResult = result || activeStartupContext?.result;
+  const activeProfile = activeStartupContext?.founderProfile?.id || (typeof founderProfile === "string" ? founderProfile : founderProfile?.id) || "general";
+  const activeArea = activeStartupContext?.areaType || areaType || "urban";
+
   const initialAmount =
-    Number(result?.dprReport?.totalProjectCostINR) ||
-    Number(result?.bootstrapPlan?.recommendedLoanINR) ||
+    Number(activeResult?.dprReport?.totalProjectCostINR) ||
+    Number(activeResult?.bootstrapPlan?.recommendedLoanINR) ||
+    Number(activeStartupContext?.dprReport?.totalProjectCostINR) ||
+    Number(activeStartupContext?.bootstrapPlan?.recommendedLoanINR) ||
     300000;
 
   const [projectCost, setProjectCost] = useState(
@@ -26,8 +33,8 @@ export default function SchemesMatcherTab({
   );
   const [interestRate, setInterestRate] = useState(10.5);
   const [tenureMonths, setTenureMonths] = useState(60);
-  const [calcProfile, setCalcProfile] = useState(founderProfile);
-  const [calcArea, setCalcArea] = useState(areaType);
+  const [calcProfile, setCalcProfile] = useState(activeProfile);
+  const [calcArea, setCalcArea] = useState(activeArea);
 
   const metrics = useMemo(
     () =>
@@ -41,10 +48,40 @@ export default function SchemesMatcherTab({
     [projectCost, interestRate, tenureMonths, calcProfile, calcArea],
   );
 
-  const aiSchemes = result?.governmentSchemes || [];
+  const aiSchemes = activeResult?.governmentSchemes || [];
 
   return (
     <div className="non-dpr-section">
+      {activeStartupContext?.businessName && (
+        <div
+          className="card no-print"
+          style={{
+            background: "rgba(255, 184, 48, 0.1)",
+            border: "1px solid rgba(255, 184, 48, 0.35)",
+            borderRadius: 12,
+            padding: "12px 16px",
+            marginBottom: 16,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 10,
+          }}
+        >
+          <div>
+            <span style={{ fontSize: 11, fontWeight: 800, color: "#ffb830", textTransform: "uppercase" }}>
+              ⚡ Auto-Populated from Validated DPR
+            </span>
+            <div style={{ fontSize: 13, fontWeight: 700, color: "#f1efe9", marginTop: 2 }}>
+              "{activeStartupContext.businessName}" · Project Cost: {formatINR(projectCost)} · Area: {calcArea === "rural" ? "Rural (+10% Extra Subsidy)" : "Urban"}
+            </div>
+          </div>
+          <span style={{ fontSize: 11, color: "#00e676", fontWeight: 700 }}>
+            PMEGP Subsidy Calculated Below ✓
+          </span>
+        </div>
+      )}
+
       {/* Offline Subsidy & EMI Calculator */}
       <div
         className="card"

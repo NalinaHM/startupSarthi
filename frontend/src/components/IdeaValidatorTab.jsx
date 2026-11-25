@@ -51,7 +51,7 @@ const EXAMPLES = [
   },
 ];
 
-export default function IdeaValidatorTab({ onNavigateTab }) {
+export default function IdeaValidatorTab({ onNavigateTab, activeStartupContext, onSyncStartupContext }) {
   const [lang, setLang] = useState(() => loadLanguage());
   const [view, setView] = useState("home"); // 'home' | 'saved'
 
@@ -113,6 +113,20 @@ export default function IdeaValidatorTab({ onNavigateTab }) {
       });
       setResult(parsed);
       setActiveTab("budget");
+      if (onSyncStartupContext) {
+        onSyncStartupContext({
+          businessName: parsed.suggestedBusinessName || "My Startup",
+          idea: idea.trim(),
+          targetLocation: targetLocation.trim(),
+          sector,
+          budgetTier: selectedBudget,
+          founderProfile: selectedProfile,
+          areaType,
+          result: parsed,
+          bootstrapPlan: parsed.bootstrapPlan,
+          dprReport: parsed.dprReport,
+        });
+      }
       setTimeout(() => {
         resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 120);
@@ -164,6 +178,20 @@ export default function IdeaValidatorTab({ onNavigateTab }) {
     setJustSaved(true);
     setActiveTab("budget");
     setView("home");
+    if (onSyncStartupContext && item.result) {
+      onSyncStartupContext({
+        businessName: item.result.suggestedBusinessName || item.sector,
+        idea: item.idea,
+        targetLocation: item.targetLocation,
+        sector: item.sector,
+        budgetTier: BUDGET_TIERS.find((b) => b.id === item.budgetId) || BUDGET_TIERS[0],
+        founderProfile: FOUNDER_PROFILES.find((p) => p.id === item.founderProfileId) || FOUNDER_PROFILES[0],
+        areaType: item.areaType || "urban",
+        result: item.result,
+        bootstrapPlan: item.result.bootstrapPlan,
+        dprReport: item.result.dprReport,
+      });
+    }
   }
 
   function handleDeleteSaved(id) {
@@ -650,6 +678,58 @@ export default function IdeaValidatorTab({ onNavigateTab }) {
                     </button>
                     <button onClick={() => triggerPrint("full")} className="nav-pill-btn">
                       🖨️ {t(lang, "printReport")}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* 1-Click Platform Integration Banner */}
+              <div
+                className="card no-print"
+                style={{
+                  background: "linear-gradient(135deg, rgba(0,230,118,0.1), rgba(86,204,242,0.08))",
+                  borderColor: "rgba(0,230,118,0.35)",
+                  marginBottom: 18,
+                  padding: "16px 20px",
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
+                  <div>
+                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 800, color: "#00e676", textTransform: "uppercase" }}>
+                      ⚡ 1-Click Platform Integration
+                    </div>
+                    <div style={{ fontSize: 14, fontWeight: 800, color: "#f1efe9", marginTop: 2 }}>
+                      Carry "{result.suggestedBusinessName}" through the full Indian startup launch stages:
+                    </div>
+                  </div>
+                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+                    <button
+                      onClick={() => onNavigateTab && onNavigateTab("schemes")}
+                      className="nav-pill-btn"
+                      style={{ background: "rgba(255,184,48,0.15)", borderColor: "#ffb830", color: "#ffb830" }}
+                    >
+                      🏛️ Stage 2: Mudra / PMEGP Subsidy →
+                    </button>
+                    <button
+                      onClick={() => onNavigateTab && onNavigateTab("legal")}
+                      className="nav-pill-btn"
+                      style={{ background: "rgba(129,140,248,0.15)", borderColor: "#818cf8", color: "#818cf8" }}
+                    >
+                      ⚖️ Stage 3: Karnataka Statutory Licences →
+                    </button>
+                    <button
+                      onClick={() => onNavigateTab && onNavigateTab("legalVault")}
+                      className="nav-pill-btn"
+                      style={{ background: "rgba(197,138,255,0.15)", borderColor: "#c58aff", color: "#c58aff" }}
+                    >
+                      📜 Stage 4: Draft Founder Agreements →
+                    </button>
+                    <button
+                      onClick={() => onNavigateTab && onNavigateTab("overview")}
+                      className="nav-pill-btn"
+                      style={{ background: "rgba(86,204,242,0.15)", borderColor: "#56ccf2", color: "#56ccf2" }}
+                    >
+                      📊 Stage 5: Model Cash Runway & Burn →
                     </button>
                   </div>
                 </div>

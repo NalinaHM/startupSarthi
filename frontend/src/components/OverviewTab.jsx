@@ -22,7 +22,7 @@ import {
 } from 'recharts';
 import { formatMoney, formatMonthShort } from '../utils/format.js';
 
-export default function OverviewTab({ dashboard, onNavigate }) {
+export default function OverviewTab({ dashboard, onNavigate, activeStartupContext = null }) {
   const { workspace, has_data: hasData, kpis, monthly_series: monthly, forecast_series: forecast, expense_breakdown: expenses, alerts, summary } = dashboard;
   const currency = workspace?.currency || 'USD';
 
@@ -67,6 +67,39 @@ export default function OverviewTab({ dashboard, onNavigate }) {
 
   return (
     <>
+      {activeStartupContext?.result && (
+        <div
+          className="card"
+          style={{
+            marginBottom: 16,
+            background: "linear-gradient(135deg, rgba(86,204,242,0.1), rgba(0,230,118,0.08))",
+            border: "1px solid rgba(86,204,242,0.3)",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: 12,
+            padding: "14px 18px",
+          }}
+        >
+          <div>
+            <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 800, color: "#56ccf2", textTransform: "uppercase" }}>
+              ⚡ DPR Bank Model Active: "{activeStartupContext.businessName}"
+            </div>
+            <div style={{ fontSize: 13, color: "#f1efe9", marginTop: 3 }}>
+              Fixed Capital: ₹{activeStartupContext.dprReport?.fixedCapitalINR?.toLocaleString("en-IN") || '85,000'} · Working Capital: ₹{activeStartupContext.dprReport?.workingCapitalINR?.toLocaleString("en-IN") || '65,000'} · Est. Break-Even: {activeStartupContext.bootstrapPlan?.breakEvenMonths || 4} Months
+            </div>
+          </div>
+          <button
+            onClick={() => onNavigate("validator")}
+            className="nav-pill-btn"
+            style={{ borderColor: "rgba(86,204,242,0.4)", color: "#56ccf2" }}
+          >
+            ← View Full DPR & Loan File
+          </button>
+        </div>
+      )}
+
       <div className="kpi-grid">
         <div className="kpi-card">
           <div className="kpi-label">

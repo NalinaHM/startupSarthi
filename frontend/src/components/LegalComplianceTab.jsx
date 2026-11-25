@@ -9,14 +9,42 @@ import {
   ANNUAL_COMPLIANCE_CALENDAR,
 } from "../data/complianceRules";
 
-export default function LegalComplianceTab({ initialIdea = "", initialLocation = "", initialSector = "", lang = "en" }) {
+export default function LegalComplianceTab({
+  initialIdea = "",
+  initialLocation = "",
+  initialSector = "",
+  lang = "en",
+  activeStartupContext = null,
+}) {
+  const contextLoc = activeStartupContext?.targetLocation || initialLocation || "";
+  const contextSec = activeStartupContext?.sector || initialSector || "";
+
+  function getInitialDistrict() {
+    const loc = contextLoc.toLowerCase();
+    if (loc.includes("mysuru")) return "Mysuru";
+    if (loc.includes("mandya")) return "Mandya";
+    if (loc.includes("hubballi") || loc.includes("dharwad")) return "Dharwad";
+    if (loc.includes("belagavi")) return "Belagavi";
+    if (loc.includes("mangaluru") || loc.includes("dakshina")) return "Dakshina Kannada";
+    return "Bengaluru Urban";
+  }
+
+  function getInitialActivities() {
+    const s = contextSec.toLowerCase();
+    if (s.includes("food") || s.includes("kitchen") || s.includes("tiffin")) return ["food_processing", "online_retail"];
+    if (s.includes("iot") || s.includes("hardware") || s.includes("manufacturing")) return ["manufacturing", "iot_hardware"];
+    if (s.includes("agri") || s.includes("rural") || s.includes("farm")) return ["agriculture_allied"];
+    if (s.includes("retail") || s.includes("commerce")) return ["online_retail"];
+    return ["software_saas"];
+  }
+
   // Startup Profile State
   const [structure, setStructure] = useState("pvt_ltd");
-  const [district, setDistrict] = useState("Bengaluru Urban");
+  const [district, setDistrict] = useState(getInitialDistrict);
   const [operationalMode, setOperationalMode] = useState("hybrid"); // 'online' | 'offline' | 'hybrid'
   const [turnoverTier, setTurnoverTier] = useState("under_20l");
   const [employeeTier, setEmployeeTier] = useState("solo");
-  const [selectedActivities, setSelectedActivities] = useState(["software_saas"]);
+  const [selectedActivities, setSelectedActivities] = useState(getInitialActivities);
 
   // UI state
   const [subTab, setSubTab] = useState("roadmap"); // 'roadmap' | 'checklist' | 'calendar' | 'ask_legal'
@@ -203,6 +231,36 @@ export default function LegalComplianceTab({ initialIdea = "", initialLocation =
               Discover mandatory approvals, compute government vs. CA fees, track statutory filing deadlines, and consult the 24/7 Gemini Legal AI mentor.
             </p>
           </div>
+
+          {activeStartupContext?.businessName && (
+            <div
+              style={{
+                width: "100%",
+                background: "rgba(129, 140, 248, 0.15)",
+                border: "1px solid rgba(129, 140, 248, 0.35)",
+                borderRadius: 10,
+                padding: "10px 14px",
+                marginTop: 14,
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: 8,
+              }}
+            >
+              <div>
+                <span style={{ fontSize: 11, fontWeight: 800, color: "#818cf8", textTransform: "uppercase" }}>
+                  ⚡ Auto-Synchronized from Validated Idea
+                </span>
+                <div style={{ fontSize: 13, fontWeight: 700, color: "#f1efe9", marginTop: 2 }}>
+                  "{activeStartupContext.businessName}" · Sector: {activeStartupContext.sector} · Location: {district}
+                </div>
+              </div>
+              <span style={{ fontSize: 11, color: "#00e676", fontWeight: 700 }}>
+                Licence & Compliance Rules Filtered Below ✓
+              </span>
+            </div>
+          )}
 
           {/* Compliance Score Gauge */}
           <div
