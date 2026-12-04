@@ -12,7 +12,7 @@ export const TRANSLATIONS = {
     heroTitle1: "Launch Your Startup,",
     heroTitle2: "Even With Zero Capital",
     heroSubtitle:
-      "Validate your idea in seconds, get a ₹0–₹50k lean launch plan, match Mudra & PMEGP subsidies (up to 35% off), and download a bank-ready Project Report (DPR).",
+      "Bring one idea. Leave with the three things to do this week, then open the subsidy and licence that match it.",
     installApp: "Install App",
     savedIdeas: "Saved",
     offlineReady: "Offline Ready",
@@ -133,6 +133,14 @@ export const TRANSLATIONS = {
     quickPrompt4: "What documents are needed for free Udyam MSME registration?",
     quickPrompt5: "What questions will the bank manager ask during my loan interview?",
     quickPrompt6: "How should I calculate my product pricing to get a 35% profit margin?",
+    weekKicker: "Your guide",
+    weekTitle: "This week, do these 3 things",
+    weekStartTitle: "Start with one idea",
+    weekDone: "done",
+    weekOpenSchemes: "Open subsidies",
+    weekOpenLegal: "Open licences",
+    weekFinished: "This week is done. Come back next week and repeat with the customers who paid.",
+    weekGoValidate: "Start at the idea check",
   },
 
   hi: {
@@ -142,7 +150,7 @@ export const TRANSLATIONS = {
     heroTitle1: "अपना बिज़नेस शुरू करें,",
     heroTitle2: "कम या ज़ीरो पूंजी के साथ",
     heroSubtitle:
-      "सेकंडों में आइडिया जांचें, ₹0–₹50k से शुरू करने का रोडमैप पाएं, मुद्रा और PMEGP सब्सिडी (35% तक छूट) खोजें, और बैंक लोन के लिए प्रोजेक्ट रिपोर्ट (DPR) डाउनलोड करें।",
+      "एक आइडिया लाइए। इस हफ्ते के तीन काम पाएँ, फिर उसी के लिए सब्सिडी और लाइसेंस खोलें।",
     installApp: "ऐप इंस्टॉल करें",
     savedIdeas: "सेव्ड",
     offlineReady: "ऑफ़लाइन तैयार",
@@ -254,6 +262,14 @@ export const TRANSLATIONS = {
     quickPrompt4: "फ्री उद्योग आधार (Udyam) रजिस्ट्रेशन के लिए क्या कागज़ात चाहिए?",
     quickPrompt5: "लोन के लिए बैंक मैनेजर इंटरव्यू में क्या सवाल पूछते हैं?",
     quickPrompt6: "35% प्रॉफिट मार्जिन के लिए अपने उत्पाद का मूल्य (Pricing) कैसे तय करें?",
+    weekKicker: "आपका गाइड",
+    weekTitle: "इस हफ्ते ये 3 काम करें",
+    weekStartTitle: "एक आइडिया से शुरू करें",
+    weekDone: "पूरा",
+    weekOpenSchemes: "सब्सिडी खोलें",
+    weekOpenLegal: "लाइसेंस खोलें",
+    weekFinished: "इस हफ्ते का काम पूरा। अगले हफ्ते उन ग्राहकों के साथ दोहराएँ जिन्होंने पैसे दिए।",
+    weekGoValidate: "आइडिया जाँच से शुरू करें",
   },
 
   kn: {
@@ -263,7 +279,7 @@ export const TRANSLATIONS = {
     heroTitle1: "ನಿಮ್ಮ ಉದ್ಯಮ ಪ್ರಾರಂಭಿಸಿ,",
     heroTitle2: "ಶೂನ್ಯ ಬಂಡವಾಳದಿಂದಲೂ ಸಾಧ್ಯ",
     heroSubtitle:
-      "ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಐಡಿಯಾ ಪರಿಶೀಲಿಸಿ, ₹0–₹50k ಕಡಿಮೆ ವೆಚ್ಚದ ಯೋಜನೆ ಪಡೆಯಿರಿ, ಮುದ್ರಾ ಮತ್ತು PMEGP ಸಬ್ಸಿಡಿ (35% ವರೆಗೆ) ತಿಳಿಯಿರಿ, ಮತ್ತು ಬ್ಯಾಂಕ್ ಸಾಲಕ್ಕೆ ಪ್ರಾಜೆಕ್ಟ್ ರಿಪೋರ್ಟ್ (DPR) ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+      "ಒಂದು ಐಡಿಯಾ ತನ್ನಿ. ಈ ವಾರದ ಮೂರು ಕೆಲಸಗಳನ್ನು ಪಡೆಯಿರಿ, ನಂತರ ಅದಕ್ಕೆ ಹೊಂದುವ ಸಬ್ಸಿಡಿ ಮತ್ತು ಪರವಾನಗಿ ತೆರೆಯಿರಿ.",
     installApp: "ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್",
     savedIdeas: "ಉಳಿಸಿದವು",
     offlineReady: "ಆಫ್‌ಲೈನ್ ಸಿದ್ಧ",
@@ -375,6 +391,14 @@ export const TRANSLATIONS = {
     quickPrompt4: "ಉಚಿತ ಉದ್ಯಮ್ (Udyam) ನೋಂದಣಿಗೆ ಯಾವ ದಾಖಲೆಗಳು ಬೇಕು?",
     quickPrompt5: "ಸಾಲ ಮಂಜೂರಾತಿ ವೇಳೆ ಬ್ಯಾಂಕ್ ಮ್ಯಾನೇಜರ್ ಯಾವ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳುತ್ತಾರೆ?",
     quickPrompt6: "35% ಲಾಭ ಗಳಿಸಲು ನನ್ನ ಉತ್ಪನ್ನದ ಬೆಲೆಯನ್ನು ಹೇಗೆ ನಿಗದಿಪಡಿಸಬೇಕು?",
+    weekKicker: "ನಿಮ್ಮ ಮಾರ್ಗದರ್ಶಿ",
+    weekTitle: "ಈ ವಾರ ಈ 3 ಕೆಲಸ ಮಾಡಿ",
+    weekStartTitle: "ಒಂದು ಐಡಿಯಾದಿಂದ ಆರಂಭಿಸಿ",
+    weekDone: "ಮುಗಿದಿದೆ",
+    weekOpenSchemes: "ಸಬ್ಸಿಡಿ ತೆರೆಯಿರಿ",
+    weekOpenLegal: "ಪರವಾನಗಿ ತೆರೆಯಿರಿ",
+    weekFinished: "ಈ ವಾರದ ಕೆಲಸ ಮುಗಿದಿದೆ. ಹಣ ಕೊಟ್ಟ ಗ್ರಾಹಕರೊಂದಿಗೆ ಮುಂದಿನ ವಾರ ಪುನರಾವರ್ತಿಸಿ.",
+    weekGoValidate: "ಐಡಿಯಾ ಪರಿಶೀಲನೆಯಿಂದ ಆರಂಭಿಸಿ",
   },
 };
 

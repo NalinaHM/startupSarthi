@@ -14,6 +14,7 @@ import SchemesMatcherTab from "./SchemesMatcherTab";
 import DprReportTab from "./DprReportTab";
 import { LocationTab, MarketingTab, VcAnalysisTab } from "./VcLocationMarketingTabs";
 import SavedIdeasDrawer from "./SavedIdeasDrawer";
+import ThisWeekGuide from "./ThisWeekGuide";
 import FinancialAssistantTab from "./FinancialAssistantTab";
 import LegalComplianceTab from "./LegalComplianceTab";
 import PitchDeckTab from "./PitchDeckTab";
@@ -100,7 +101,8 @@ export default function IdeaValidatorTab({ onNavigateTab, activeStartupContext, 
     setError(null);
     setCheckedDocs({});
     setJustSaved(false);
-    setCurrentIdeaId(`idea_${Date.now()}`);
+    const id = `idea_${Date.now()}`;
+    setCurrentIdeaId(id);
 
     try {
       const parsed = await analyzeStartupIdea({
@@ -114,8 +116,23 @@ export default function IdeaValidatorTab({ onNavigateTab, activeStartupContext, 
       });
       setResult(parsed);
       setActiveTab("budget");
+      const updated = saveIdeaToDevice({
+        id,
+        idea: idea.trim(),
+        targetLocation: targetLocation.trim(),
+        sector,
+        budgetId,
+        founderProfileId,
+        areaType,
+        lang,
+        result: parsed,
+        checkedDocs: {},
+      });
+      setSavedIdeas(updated);
+      setJustSaved(true);
       if (onSyncStartupContext) {
         onSyncStartupContext({
+          ideaId: id,
           businessName: parsed.suggestedBusinessName || "My Startup",
           idea: idea.trim(),
           targetLocation: targetLocation.trim(),
@@ -181,6 +198,7 @@ export default function IdeaValidatorTab({ onNavigateTab, activeStartupContext, 
     setView("home");
     if (onSyncStartupContext && item.result) {
       onSyncStartupContext({
+        ideaId: item.id,
         businessName: item.result.suggestedBusinessName || item.sector,
         idea: item.idea,
         targetLocation: item.targetLocation,
@@ -357,6 +375,15 @@ export default function IdeaValidatorTab({ onNavigateTab, activeStartupContext, 
               {t(lang, "heroSubtitle")}
             </p>
           </div>
+
+          {!result && !loading && (
+            <ThisWeekGuide
+              context={activeStartupContext?.result ? activeStartupContext : null}
+              ideaId={activeStartupContext?.ideaId || null}
+              lang={lang}
+              onNavigate={onNavigateTab}
+            />
+          )}
 
           {/* Input Form Card */}
           <div
@@ -685,57 +712,18 @@ export default function IdeaValidatorTab({ onNavigateTab, activeStartupContext, 
                 </div>
               </div>
 
-              {/* 1-Click Platform Integration Banner */}
-              <div
-                className="card no-print"
-                style={{
-                  background: "linear-gradient(135deg, rgba(0,230,118,0.1), rgba(86,204,242,0.08))",
-                  borderColor: "rgba(0,230,118,0.35)",
-                  marginBottom: 18,
-                  padding: "16px 20px",
+              <ThisWeekGuide
+                context={{
+                  businessName: result.suggestedBusinessName,
+                  idea,
+                  targetLocation,
+                  sector,
+                  result,
                 }}
-              >
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
-                  <div>
-                    <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, fontWeight: 800, color: "#00e676", textTransform: "uppercase" }}>
-                      ⚡ 1-Click Platform Integration
-                    </div>
-                    <div style={{ fontSize: 14, fontWeight: 800, color: "#f1efe9", marginTop: 2 }}>
-                      Carry "{result.suggestedBusinessName}" through the full Indian startup launch stages:
-                    </div>
-                  </div>
-                  <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-                    <button
-                      onClick={() => onNavigateTab && onNavigateTab("schemes")}
-                      className="nav-pill-btn"
-                      style={{ background: "rgba(255,184,48,0.15)", borderColor: "#ffb830", color: "#ffb830" }}
-                    >
-                      🏛️ Stage 2: Mudra / PMEGP Subsidy →
-                    </button>
-                    <button
-                      onClick={() => onNavigateTab && onNavigateTab("legal")}
-                      className="nav-pill-btn"
-                      style={{ background: "rgba(129,140,248,0.15)", borderColor: "#818cf8", color: "#818cf8" }}
-                    >
-                      ⚖️ Stage 3: Karnataka Statutory Licences →
-                    </button>
-                    <button
-                      onClick={() => onNavigateTab && onNavigateTab("legalVault")}
-                      className="nav-pill-btn"
-                      style={{ background: "rgba(197,138,255,0.15)", borderColor: "#c58aff", color: "#c58aff" }}
-                    >
-                      📜 Stage 4: Draft Founder Agreements →
-                    </button>
-                    <button
-                      onClick={() => onNavigateTab && onNavigateTab("overview")}
-                      className="nav-pill-btn"
-                      style={{ background: "rgba(86,204,242,0.15)", borderColor: "#56ccf2", color: "#56ccf2" }}
-                    >
-                      📊 Stage 5: Model Cash Runway & Burn →
-                    </button>
-                  </div>
-                </div>
-              </div>
+                ideaId={currentIdeaId}
+                lang={lang}
+                onNavigate={onNavigateTab}
+              />
 
               {/* Result Sub-Tabs */}
               <div className="tabs-scroll no-print" style={{ marginBottom: 18 }}>

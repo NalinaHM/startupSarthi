@@ -33,6 +33,7 @@ import AskInsightsTab from './components/AskInsightsTab.jsx';
 import AuthModal from './components/AuthModal.jsx';
 import CsvUploadTab from './components/CsvUploadTab.jsx';
 import FounderJourneyStepper from './components/FounderJourneyStepper.jsx';
+import ThisWeekGuide from './components/ThisWeekGuide.jsx';
 import IdeaValidatorTab from './components/IdeaValidatorTab.jsx';
 import LegalComplianceTab from './components/LegalComplianceTab.jsx';
 import LegalVaultTab from './components/LegalVaultTab.jsx';
@@ -87,7 +88,7 @@ export default function App() {
       // ignore
     }
     setToast({
-      text: `Synchronized "${newContext.businessName || 'Startup'}" across Legal, Subsidies & Treasury!`,
+      text: `Saved "${newContext.businessName || 'your idea'}". This week’s 3 actions are ready.`,
       type: 'ok',
     });
   }, []);
@@ -249,7 +250,7 @@ export default function App() {
             <div className="brand-mark" style={{ background: '#4f46e5' }}>SS</div>
             <div>
               <div className="brand-title">StartupSarthi</div>
-              <div className="brand-sub">AI Startup Validator & Financial Suite</div>
+              <div className="brand-sub">Idea to this week’s next step</div>
             </div>
           </div>
 
@@ -401,7 +402,7 @@ export default function App() {
             <p>
               {activeStartupContext?.sector
                 ? `${activeStartupContext.sector} · ${activeStartupContext.targetLocation || 'Karnataka, India'} · Integrated Founder Co-Pilot`
-                : 'AI Startup Validator, Mudra & Subsidies, Karnataka Statutory Licences, Legal Vault & Treasury Cockpit'}
+                : 'Bring one idea. Leave with the three things to do this week.'}
             </p>
           </div>
           <div className="topbar-actions">
@@ -445,6 +446,12 @@ export default function App() {
 
         {tab === 'schemes' && (
           <div style={{ padding: '8px 0' }}>
+            <ThisWeekGuide
+              compact
+              context={activeStartupContext}
+              ideaId={activeStartupContext?.ideaId}
+              onNavigate={setTab}
+            />
             <SchemesMatcherTab
               standalone
               activeStartupContext={activeStartupContext}
@@ -454,6 +461,12 @@ export default function App() {
 
         {tab === 'legal' && (
           <div style={{ padding: '8px 0' }}>
+            <ThisWeekGuide
+              compact
+              context={activeStartupContext}
+              ideaId={activeStartupContext?.ideaId}
+              onNavigate={setTab}
+            />
             <LegalComplianceTab
               activeStartupContext={activeStartupContext}
             />
